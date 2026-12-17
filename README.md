@@ -8,7 +8,7 @@ This started off as an experiment to see if you could fix an SNES with a dead PP
 
 *A little Mode 3 scene from the simulation.*
 
-The original PPU1 handles sprites and tile fetches with the [SystemVerilog core](rtl/ppu2.sv) putting the layers together. Fixing the window edges and Mode 7 mosaic cut RGB mismatches against [Visual 5C78](https://www.qmtpro.com/~nes/chipimages/visual5c78/) by about 98% in one set of rendering tests. The fine scroll tests all pass now too. All four backgrounds share a latch so reading the bus too early on one write could shift the *next* background by a few pixels. The core synthesizes for the Lattice ECP5 but so far it’s only run in simulation. There’s still some timing and tile decoding to sort out and no drop-in board yet to test the analog output in a real SNES.
+A lot of the work so far has been feeding the [SystemVerilog core](rtl/ppu2.sv) and [Visual 5C78](https://www.qmtpro.com/~nes/chipimages/visual5c78/) the same signals and looking for the first pixel where they disagree. In one set of tests almost all the differences came down to window edges and Mode 7 mosaic. The core synthesizes for the Lattice ECP5 but it’s only run in simulation so far. There’s still some timing and tile decoding to sort out before building a board and trying it in a real SNES.
 
 One thing to watch out for in Visual 5C78 is the TST6 tile decoder connection (nodes `8149` and `8202`). The wire under the yellow arrow goes left in the tracing but appears to go right in the die photo, just like in five neighboring cells. After a change to the simulator’s clock update order, TST6 was the only bit still failing the all-ones test. With that wire routed to the right in a local copy, all 320 samples passed.
 

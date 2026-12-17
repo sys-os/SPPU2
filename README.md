@@ -14,9 +14,9 @@ One thing to watch out for in Visual 5C78 is the TST6 tile decoder connection (n
 
 ![The marked TST6 wire runs left in the tracing. A bright strip extends to the right in the die photo.](tests/tst6.png)
 
-*Cropped and highlighted from [SCSR’s original metal-2 tracing](https://github.com/SCSR-is-too-short-username/snes-ppu-docs/blob/70693e33c5e734f8b86e4254738d1d72620cba34/5c78/layers/5c78-metal2.png "Metal-2 via at (9721, 13430), gates t26490 and t53698") and [John McMaster’s die photo](https://commons.wikimedia.org/wiki/File:Nintendo_s-ppu2-b-5c78-03_mcmaster_mz_ns20x.jpg "5C78-03 near (10459, 14142)") ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).*
+*From [SCSR’s original metal-2 tracing](https://github.com/SCSR-is-too-short-username/snes-ppu-docs/blob/70693e33c5e734f8b86e4254738d1d72620cba34/5c78/layers/5c78-metal2.png "Metal-2 via at (9721, 13430), gates t26490 and t53698") and [John McMaster’s die photo](https://commons.wikimedia.org/wiki/File:Nintendo_s-ppu2-b-5c78-03_mcmaster_mz_ns20x.jpg "5C78-03 near (10459, 14142)") ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).*
 
-With Python 3 and [Icarus Verilog](https://steveicarus.github.io/iverilog/) installed, this runs the included tests and renders the lighthouse scene to `build/coast.ppm`. No ROM needed.
+With [Icarus Verilog](https://steveicarus.github.io/iverilog/) installed, this runs the included tests and renders the lighthouse scene to `build/coast.ppm`. No ROM needed.
 
 ```sh
 python test.py
